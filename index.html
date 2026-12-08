@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:50021; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Chatovoice | テキスト読み上げ</title>
+  <link rel="stylesheet" href="app/style.css">
+  <script src="packages/voice/speech.js" defer></script>
+  <script src="app/main.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Chatovoice</a>
+      <p class="voice" id="voice" aria-live="polite">音声を確認中</p>
+    </header>
+
+    <section class="composer" aria-labelledby="title">
+      <h1 id="title">テキスト読み上げ</h1>
+      <form id="composer">
+        <label for="message">読み上げるテキスト</label>
+        <textarea id="message" rows="5" maxlength="1000" placeholder="ここに文章を入力…" aria-describedby="shortcuts"></textarea>
+        <div class="controls">
+          <p id="shortcuts"><kbd>Enter</kbd> で読み上げ <span>·</span> <kbd>Shift</kbd> + <kbd>Enter</kbd> で改行</p>
+          <button class="primary" id="speak" type="submit"><span class="play" aria-hidden="true"></span>読み上げ</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-header">
+        <h2 id="history-title">読み上げ履歴</h2>
+        <p id="count"></p>
+      </div>
+      <p id="empty" class="empty">読み上げた文章がここに残ります。</p>
+      <ol id="history"></ol>
+      <p id="storage-message" class="storage-message" hidden>ブラウザーの保存領域が利用できないため、履歴はこの画面を開いている間だけ残ります。</p>
+    </section>
+    <footer>音声提供 <span>VOICEVOX:ずんだもん</span></footer>
+  </main>
+</body>
+</html>

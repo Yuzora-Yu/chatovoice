@@ -1,0 +1,195 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  font-family: "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
+  color: #21352b;
+  background: #f5f6ed;
+  --green: #28573e;
+  --muted: #53645a;
+  --line: #dce3d6;
+}
+
+body { margin: 0; }
+
+button, textarea { font: inherit; }
+
+button:focus-visible, a:focus-visible, textarea:focus-visible {
+  outline: 2px solid #336747;
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(calc(100% - 40px), 800px);
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+
+.masthead, .controls, .history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.masthead { padding: 28px 0 22px; }
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #21352b;
+  font-size: 1.22rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+
+.mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: 11px;
+  color: #e9f4d6;
+  background: var(--green);
+}
+
+.mark i { width: 2px; height: 6px; border-radius: 2px; background: currentColor; }
+.mark i:nth-child(2), .mark i:nth-child(4) { height: 12px; }
+.mark i:nth-child(3) { height: 18px; }
+
+.voice {
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #e9ecdf;
+  color: #4d5e52;
+  font-size: .78rem;
+  text-align: center;
+}
+
+.voice[data-engine="voicevox"] { background: #dcebd7; color: #28573e; }
+
+.composer {
+  padding: clamp(20px, 4.8vw, 42px);
+  border: 1px solid var(--line);
+  border-top: 3px solid #9ec38d;
+  border-radius: 20px;
+  background: #fffef9;
+  box-shadow: 0 9px 24px #21352b08;
+}
+
+h1, h2, p { margin-top: 0; }
+
+h1 { margin-bottom: 25px; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -.025em; }
+
+label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  padding: 14px 16px;
+  resize: vertical;
+  border: 1px solid #cbd7c9;
+  border-radius: 10px;
+  color: inherit;
+  background: #f9faf4;
+  line-height: 1.65;
+}
+
+textarea::placeholder { color: #69796e; }
+
+.controls { margin-top: 16px; flex-wrap: wrap; }
+
+#shortcuts { margin: 0; font-size: .78rem; color: var(--muted); }
+#shortcuts span { margin: 0 3px; }
+
+kbd {
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f5f6ed;
+  font: inherit;
+}
+
+button {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #cbd7c9;
+  border-radius: 8px;
+  background: #fffef9;
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #e9f1e5; }
+button:disabled { opacity: .55; cursor: default; }
+
+.primary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  min-height: 46px;
+  padding-inline: 18px;
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) { background: #1f4832; }
+.play { border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.status { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+.status:empty { display: none; }
+.status[data-error="true"] { color: #993b2c; }
+
+.history { margin-top: 28px; }
+.history-header { margin: 0 2px 12px; }
+h2 { margin: 0; font-size: 1.2rem; }
+#count, .storage-message { margin: 0; font-size: .8rem; color: var(--muted); }
+
+.empty {
+  margin: 0;
+  padding: 24px 18px;
+  border: 1px dashed #ccd6c8;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+}
+
+ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffef9;
+}
+
+li p { flex: 1 1 230px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.entry-actions button { font-size: .82rem; }
+.storage-message { margin-top: 12px; }
+
+footer { margin-top: 22px; color: var(--muted); font-size: .75rem; }
+footer span { margin-left: 4px; }
+
+@media (max-width: 440px) {
+  .shell { width: calc(100% - 28px); }
+  .masthead { padding-top: 18px; gap: 8px; }
+  .voice { font-size: .71rem; }
+  .primary { width: 100%; }
+  li p { flex-basis: 100%; }
+}
